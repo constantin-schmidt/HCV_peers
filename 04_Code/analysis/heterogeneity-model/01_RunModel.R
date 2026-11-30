@@ -8,7 +8,7 @@ library(bayesplot)
 library(splines)
 library(loo)
 
-# maximum number of latent factors ##
+# number of latent factors ##
 k <- 1
 
 ## load the stan model ##
