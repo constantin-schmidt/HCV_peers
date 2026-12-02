@@ -51,6 +51,8 @@ calibrate_scale = function(mu, target = 0.05, threshold = 3, offset = 1, digits 
              scale_exact = s_closed)
 }
 
+
+
 ##----------------------------
 ##  Calibrate phi_0 and phi_1
 
@@ -91,6 +93,12 @@ print(transform(calib,
 prior_scale = setNames(calib$scale, calib$param)
 cat(sprintf("\nsqrt_disp_0 ~ half-normal(0, %.4f)   # phi_0 = 1/sqrt_disp_0^2\n", prior_scale["phi_0"]))
 cat(sprintf(  "sqrt_disp_a ~ half-normal(0, %.4f)   # phi_1 = 1/sqrt_disp_a^2\n\n", prior_scale["phi_1"]))
+
+
+##----------------------------
+##  Determine phi_0 and phi_1 analytically
+round(sqrt((threshold - offset) / c(mu0, mua)) / qnorm(1 - target / 2), digits)
+print(mua)
 
 ##################################################################
 ##  Visualisation of the final priors
@@ -225,7 +233,7 @@ p_exc = ggplot(exc, aes(r, p, colour = param, linetype = param)) +
   
 # Save
 ggsave(
-    filename = "./05_ResultsAndDiagnostics/results_section_graphs_org/prior_checks_phi.pdf", 
+    filename = "./05_ResultsAndDiagnostics/appendix_graphs/prior_checks_phi.pdf", 
     plot = fig, 
     width = 12, 
     height = 5, 

@@ -490,7 +490,7 @@ if (requireNamespace("patchwork", quietly = TRUE)) {
 
 # Save
 ggsave(
-  filename = "./05_ResultsAndDiagnostics/results_section_graphs_org/prior_checks_mean.pdf",
+  filename = "./05_ResultsAndDiagnostics/appendix_graphs/prior_checks_mean.pdf",
   plot = fig,
   width = 12,
   height = 10.5,
